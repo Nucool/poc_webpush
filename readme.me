@@ -1,4 +1,22 @@
-{
-  publicKey: 'BID88hCXwLY7JCryqhlFkkMMuDLHqa2EZ25jFoTv9XWnkE7KlXvHA0uCg09XvGE7Rq-BBYaG2spNKU1-YfeovTM',
-  privateKey: 'hb57PcQiTVzHV8dHkkZQ4ngPVp4VdqNwYewJpSz0A2o'
-}
+test web push
+
+Generate VAPID Key
+node -e "const webpush=require('web-push'); console.log(webpush.generateVAPIDKeys())"
+
+1️⃣ VAPID Key คืออะไร (สั้นแต่ตรง)
+
+VAPID (Voluntary Application Server Identification)
+คือ คู่กุญแจ (Public / Private Key) ที่ใช้บอก browser ว่า
+
+“Push นี้มาจาก ใคร (application server ไหน)”
+
+พูดง่าย ๆ:
+
+🔐 Private key → อยู่ฝั่ง server (ห้ามหลุด)
+🔓 Public key → แจกให้ client เอาไป subscribe
+
+Browser (Firefox / Chrome / FCM) ใช้ VAPID เพื่อ:
+ยืนยันตัวตนของ sender
+ป้องกัน spam push
+ผูก subscription กับ application server
+📌 1 VAPID = 1 Application Identity
